@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ServiceNow Document Checker</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <h1>ServiceNow Document Template Checker</h1>
+        
+        <div class="section">
+            <label for="templateList">Enter Document Template Names (one per line):</label>
+            <textarea id="templateList" rows="10" placeholder="Enter template names, one per line"></textarea>
+        </div>
+
+        <div class="section">
+            <label for="delay">Delay between searches (ms):</label>
+            <input type="number" id="delay" value="3000" min="1000" step="100">
+            <small>Recommended: 3000ms for ServiceNow (3 seconds)</small>
+        </div>
+
+        <div class="button-group">
+            <button id="startBtn" class="btn btn-primary">Start Checking</button>
+            <button id="stopBtn" class="btn btn-secondary" disabled>Stop</button>
+            <button id="exportBtn" class="btn btn-success" disabled>Export to Excel</button>
+        </div>
+
+        <div class="status" id="status"></div>
+
+        <div class="progress-section" id="progressSection" style="display: none;">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text" id="progressText">0 / 0</div>
+        </div>
+
+        <div class="results-section">
+            <h2>Results</h2>
+            <div id="results" class="results-container"></div>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
